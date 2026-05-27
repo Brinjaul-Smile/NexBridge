@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Local Proxy Switch</title>
+    <link rel="stylesheet" href="src/popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">浏览器代理</p>
+          <h1 id="statusTitle">未连接</h1>
+          <p id="statusText">Chrome 使用系统代理</p>
+        </div>
+        <span id="statusBadge" class="badge">OFF</span>
+      </header>
+
+      <section class="current">
+        <span>当前来源</span>
+        <strong id="endpointText">HTTP 127.0.0.1:7897</strong>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h2>代理来源</h2>
+          <p>当前使用本地代理；后续可接入远程服务端</p>
+        </div>
+        <div class="source-group">本地代理</div>
+        <div id="presetList" class="preset-list"></div>
+        <button id="remotePlaceholder" type="button" class="remote-placeholder">
+          <span>
+            <strong>远程服务端</strong>
+            <small>后续可配置域名、端口和账号密码</small>
+          </span>
+          <span>未启用</span>
+        </button>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h2>代理模式</h2>
+        </div>
+        <div class="segmented" role="group" aria-label="Proxy mode">
+          <label>
+            <input type="radio" name="mode" value="pac" checked>
+            <span>
+              <strong>智能分流</strong>
+              <small>只代理域名列表</small>
+            </span>
+          </label>
+          <label>
+            <input type="radio" name="mode" value="global">
+            <span>
+              <strong>全部代理</strong>
+              <small>Chrome 尽量全走代理</small>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <details class="panel">
+        <summary>
+          <span>代理域名列表</span>
+          <small>智能分流使用</small>
+        </summary>
+        <textarea id="domains" spellcheck="false" rows="8"></textarea>
+      </details>
+
+      <details class="panel">
+        <summary>
+          <span>高级配置</span>
+          <small>主机、端口、认证</small>
+        </summary>
+        <section class="grid">
+          <label>
+            <span>类型</span>
+            <select id="scheme">
+              <option value="https">HTTPS</option>
+              <option value="http">HTTP</option>
+              <option value="socks5">SOCKS5</option>
+            </select>
+          </label>
+          <label>
+            <span>端口</span>
+            <input id="port" type="number" min="1" max="65535" inputmode="numeric">
+          </label>
+        </section>
+
+        <label class="field">
+          <span>主机</span>
+          <input id="host" type="text" spellcheck="false" placeholder="127.0.0.1">
+        </label>
+
+        <section class="grid">
+          <label>
+            <span>用户名</span>
+            <input id="username" type="text" autocomplete="username">
+          </label>
+          <label>
+            <span>密码</span>
+            <input id="password" type="password" autocomplete="current-password">
+          </label>
+        </section>
+      </details>
+
+      <p id="message" class="message" role="status"></p>
+
+      <footer class="actions">
+        <button id="testButton" type="button" class="secondary">测试 IP</button>
+        <button id="toggleButton" type="button" class="primary">应用并连接</button>
+      </footer>
+    </main>
+    <script src="src/popup-helpers.js"></script>
+    <script src="src/popup.js"></script>
+  </body>
+</html>
