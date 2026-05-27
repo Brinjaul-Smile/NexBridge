@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Local Proxy Switch",
-  "short_name": "Proxy Switch",
-  "description": "Private local proxy controller with global and PAC split-routing modes.",
+  "name": "NexBridge",
+  "short_name": "NexBridge",
+  "description": "Browser proxy controller with local proxy, remote proxy, global mode, and PAC split-routing.",
   "version": "1.0.0",
   "minimum_chrome_version": "108",
   "permissions": [
@@ -19,7 +19,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Local Proxy Switch",
+    "default_title": "NexBridge",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",

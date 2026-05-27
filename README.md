@@ -1,6 +1,6 @@
-# Local Proxy Switch
+# NexBridge
 
-Local Proxy Switch 是一个自用的 Chrome 浏览器代理控制插件。它不提供代理节点，只负责把 Chrome 浏览器的代理切换到你配置的 HTTP、HTTPS 或 SOCKS5 代理。
+NexBridge 是一个自用的 Chrome 浏览器代理控制插件。它不提供代理节点，只负责把 Chrome 浏览器的代理切换到你配置的 HTTP、HTTPS 或 SOCKS5 代理。
 
 适合这些场景：
 
@@ -41,7 +41,7 @@ chrome://extensions/
 4. 选择项目目录：
 
 ```text
-local-proxy-switch 项目根目录
+NexBridge 项目根目录
 ```
 
 5. 工具栏出现插件图标后即可使用。

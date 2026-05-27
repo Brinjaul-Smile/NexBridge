@@ -1,4 +1,4 @@
-# Local Proxy Extension Design
+# NexBridge Design
 
 ## Goal
 
